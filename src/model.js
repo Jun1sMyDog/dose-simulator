@@ -6,7 +6,7 @@ export const SETTINGS = Object.freeze({
   doseMg: 80,
   targetMin: 5,
   targetMax: 15,
-  hoursPerSecond: 0.4,
+  hoursPerSecond: 1.2,
 });
 
 const eliminationRate = Math.log(2) / SETTINGS.halfLifeHours;
