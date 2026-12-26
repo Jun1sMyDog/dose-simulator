@@ -1,0 +1,81 @@
+<!-- File: index.html -->
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>投薬タイミング・チャレンジ</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <p class="eyebrow">1コンパートメントモデル</p>
+        <h1>投薬タイミング・チャレンジ</h1>
+        <p>
+          投与するタイミングを調整して、
+          薬物濃度を緑色の目標範囲に保ちましょう。
+        </p>
+      </header>
+
+      <section class="card" aria-labelledby="game-heading">
+        <div class="section-heading">
+          <h2 id="game-heading">薬物濃度の変化</h2>
+          <span id="status" class="status" role="status">待機中</span>
+        </div>
+
+        <p id="settings" class="muted"></p>
+
+        <div class="chart-container">
+          <canvas
+            id="chart"
+            role="img"
+            aria-label="横軸が時間、縦軸が薬物濃度のグラフ。緑色の帯が目標範囲です。"
+          >
+            現在の濃度と成績は、グラフの下にも数値で表示されます。
+          </canvas>
+        </div>
+
+        <dl class="stats">
+          <div>
+            <dt>経過時間</dt>
+            <dd id="time">—</dd>
+          </div>
+          <div>
+            <dt>現在の濃度</dt>
+            <dd id="concentration">—</dd>
+          </div>
+          <div>
+            <dt>投与回数</dt>
+            <dd id="doses">—</dd>
+          </div>
+          <div>
+            <dt>目標範囲内の時間割合</dt>
+            <dd id="score">—</dd>
+          </div>
+        </dl>
+
+        <div class="controls">
+          <button id="start" type="button">開始・初回投与</button>
+          <button id="dose" class="primary" type="button" disabled>
+            追加投与
+          </button>
+          <button id="pause" type="button" disabled>一時停止</button>
+          <button id="reset" type="button">リセット</button>
+        </div>
+
+        <p id="result" class="result">
+          開始ボタンを押すと、初回投与とともにゲームが始まります。
+        </p>
+      </section>
+
+      <aside class="notice">
+        <strong>教育用の架空の設定です。</strong>
+        静脈内急速投与後、薬物が瞬時に分布し、一次消失するモデルです。
+        目標範囲はゲーム上の設定であり、実際の治療効果や毒性を表すものではありません。
+        実際の投薬判断には使用できません。
+      </aside>
+    </main>
+  </body>
+</html>
