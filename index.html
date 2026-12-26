@@ -8,6 +8,40 @@
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./src/main.js"></script>
   </head>
+  <section class="card patient-card" aria-labelledby="patient-heading">
+    <h2 id="patient-heading">架空の患者を選ぶ</h2>
+
+    <label for="patient-select">比較する患者</label>
+    <select id="patient-select" class="patient-select"></select>
+
+    <p id="patient-summary" class="muted"></p>
+
+    <dl class="stats">
+      <div>
+        <dt>分布容積</dt>
+        <dd id="patient-volume">—</dd>
+      </div>
+      <div>
+        <dt>クリアランス</dt>
+        <dd id="patient-clearance">—</dd>
+      </div>
+      <div>
+        <dt>半減期</dt>
+        <dd id="patient-half-life">—</dd>
+      </div>
+      <div>
+        <dt>1回投与時の濃度上昇</dt>
+        <dd id="patient-rise">—</dd>
+      </div>
+    </dl>
+
+    <p class="muted">
+      患者は開始前に変更できます。プレイ後はリセットしてください。
+      肝・腎機能係数と代謝型はゲーム用の架空設定であり、
+      実際の検査値・遺伝子検査結果とは対応しません。
+      年齢は表示情報として保持し、今回は独立した補正には使いません。
+    </p>
+  </section>
   <body>
     <main class="app">
       <header>
